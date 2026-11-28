@@ -7,21 +7,23 @@
  const desktop=matchMedia('(min-width:761px)');
  const clamp=x=>Math.max(0,Math.min(1,x));
  const smooth=x=>{const t=clamp(x);return t*t*(3-2*t)};
+ let lastTick=0;
  let start=0,travel=1,frame=0,current=0,target=0,enabled=false,near=true,resetTimer;
  const disabled=()=>reduced.matches||document.body.classList.contains('paused');
  function paint(p){
-  const opening=smooth(p/.45);
+  const opening=smooth(p/(desktop.matches?.45:.7));
   stage.classList.toggle('fan-settled',opening===1);
   section.style.setProperty('--fan-open',opening.toFixed(4));
 
  }
- function tick(){
+ function tick(now){
+  const dt=lastTick?Math.min(50,now-lastTick):16.67;lastTick=now;
   frame=0;
   if(!enabled){
    if(!disabled())stage.style.setProperty('--fan-mobile',smooth((innerHeight-section.getBoundingClientRect().top)/(innerHeight*.65)).toFixed(4));
    return;
   }
-  current+=(target-current)*.19;
+  current+=(target-current)*(1-Math.exp(-dt/(desktop.matches?80:150)));
   if(Math.abs(target-current)<.0003)current=target;
   paint(current);
   if(current!==target)frame=requestAnimationFrame(tick);

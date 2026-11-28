@@ -14,6 +14,7 @@
  caption.className = 'cinema-caption'; caption.setAttribute('aria-hidden','true');
  caption.innerHTML = '<span>Diseño que se convierte en realidad</span><p>Tu próximo proyecto empieza aquí.</p>';
  hero.append(caption); stage.classList.add('motion-cinema');
+ let lastTick = 0;
  let frame = 0, current = 0, target = 0, start = 0, travel = 1;
  const clamp = value => Math.max(0, Math.min(1, value));
  const smooth = value => {const x=clamp(value); return x*x*(3-2*x);};
@@ -29,13 +30,14 @@
   hero.querySelector('.carousel-controls').inert=leaving;
   hero.querySelector('.screen-layer').inert=leaving;
  }
- function tick(){
-  frame=0; current += (target-current)*.2;
+ function tick(now){
+  const dt=lastTick?Math.min(50,now-lastTick):16.67;lastTick=now;
+  frame=0; current += (target-current)*(1-Math.exp(-dt/(desktop.matches?75:140)));
   if(Math.abs(target-current)<.0005)current=target;
   paint(current);
   if(current!==target)frame=requestAnimationFrame(tick);
  }
- function update(){target=enabled()?smooth((scrollY-start)/travel):0;if(!frame)frame=requestAnimationFrame(tick);}
+ function update(){target=enabled()?clamp((scrollY-start)/travel):0;if(!frame)frame=requestAnimationFrame(tick);}
  function measure(){
   stage.style.setProperty('--cinema-height',hero.getBoundingClientRect().height+'px');
   start=stage.getBoundingClientRect().top+scrollY+(desktop.matches?0:Math.max(0,hero.offsetHeight-innerHeight));

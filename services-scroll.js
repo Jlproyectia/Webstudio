@@ -8,6 +8,7 @@
  const previews=[...section.querySelectorAll('.services-preview')];
  const days=[...section.querySelectorAll('.seven-track span')];
  const nodes=[heading,pitch,...cards,...previews];
+ const progressByNode=new WeakMap();let lastTick=0;
  let metrics=[],start=0,height=1,frame=0,near=true;
  const clamp=x=>Math.max(0,Math.min(1,x));
  const ease=x=>{const t=clamp(x);return 1-Math.pow(1-t,3)};
@@ -17,11 +18,17 @@
   start=section.getBoundingClientRect().top+scrollY;height=section.offsetHeight;
   metrics=nodes.map(node=>({node,y:offset(node)}));schedule();
  }
- function render(){
-  frame=0;
+ function render(now=performance.now()){
+  const dt=lastTick?Math.min(50,now-lastTick):16.67;lastTick=now;
+  frame=0;let unsettled=false;
+  start=section.getBoundingClientRect().top+scrollY;
   const off=disabled(),mobile=innerWidth<=760;
   metrics.forEach(({node,y},i)=>{
-   const t=off?1:ease((innerHeight*.94-(start+y-scrollY))/(innerHeight*(mobile?.48:.62)));
+   const raw=clamp((innerHeight*.98-(start+y-scrollY))/(innerHeight*(mobile?.68:.62)));
+   const target=off?1:mobile?raw*raw*(3-2*raw):ease(raw);
+   let t=off||!mobile?target:(progressByNode.get(node)??target)+(target-(progressByNode.get(node)??target))*(1-Math.exp(-dt/130));
+   if(Math.abs(t-target)<.001)t=target;else unsettled=true;
+   progressByNode.set(node,t);
    const remaining=1-t;
    let x=0,dy=remaining*(mobile?36:100),angle=0,scale=1;
    if(node===pitch){x=-remaining*(mobile?20:105);angle=remaining*5;}
@@ -37,13 +44,14 @@
   const progress=off?1:clamp((scrollY+innerHeight*.65-start)/(height*.8));
   section.style.setProperty('--seven-progress',progress.toFixed(4));
   days.forEach((day,i)=>day.style.setProperty('--day-progress',clamp(progress*7-i).toFixed(4)));
+  if(unsettled&&near)frame=requestAnimationFrame(render);
  }
  function schedule(){if(!frame&&near)frame=requestAnimationFrame(render)}
  section.classList.add('scroll-choreography');
  const observer=new IntersectionObserver(entries=>{near=entries[0].isIntersecting;section.classList.toggle('motion-active',near);if(near)measure()},{rootMargin:'100% 0px'});observer.observe(section);
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure);
  new ResizeObserver(measure).observe(section);
- new MutationObserver(()=>{render()}).observe(document.body,{attributes:true,attributeFilter:['class']});
- reduced.addEventListener('change',render);
+ new MutationObserver(()=>{schedule()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ reduced.addEventListener('change',schedule);
  measure();
 })();

@@ -1,0 +1,15 @@
+/* Reversible scroll choreography; accordion layout remains in normal flow. */
+.services-section.scroll-choreography{perspective:1400px}
+.services-section.scroll-choreography .services-heading,.services-section.scroll-choreography .services-pitch,.services-section.scroll-choreography .service-item,.services-section.scroll-choreography .services-previews{opacity:1;transform:none;transition:none;transition-delay:0s}
+.scroll-choreography .services-heading{opacity:var(--motion-opacity,1)!important;transform:translate3d(0,var(--motion-y,0px),0)!important}
+.scroll-choreography .services-pitch{opacity:var(--motion-opacity,1)!important;transform:translate3d(var(--motion-x,0px),var(--motion-y,0px),0) rotateY(var(--motion-angle,0deg))!important;transform-origin:left center}
+.scroll-choreography .service-item{opacity:var(--motion-opacity,1)!important;transform:translate3d(var(--motion-x,0px),var(--motion-y,0px),0) rotateX(var(--motion-angle,0deg))!important;transform-origin:center top;transition:border-color .3s,box-shadow .3s!important}
+.scroll-choreography .services-previews{perspective:1100px;overflow:visible}
+.scroll-choreography .services-preview{opacity:var(--motion-opacity,1);transform:translate3d(var(--motion-x,0px),var(--motion-y,0px),0) rotate(var(--motion-angle,0deg)) scale(var(--motion-scale,1));transform-origin:50% 100%;transition:border-color .3s,box-shadow .3s}
+.scroll-choreography.motion-active :is(.services-heading,.services-pitch,.service-item,.services-preview){will-change:transform,opacity}
+.services-section.scroll-choreography .seven-track span:after{animation:none!important;transform:scaleX(var(--day-progress,1));opacity:1;box-shadow:none}
+.scroll-choreography .services-pitch h3 span{animation:none;background-position:calc(var(--seven-progress,0)*100%) 50%}
+.scroll-choreography .services-pitch .primary:focus-visible,.scroll-choreography .service-item:focus-within,.scroll-choreography .services-preview:focus-visible{opacity:1!important;transform:none!important}
+body.paused .services-section.scroll-choreography :is(.services-heading,.services-pitch,.service-item,.services-preview){opacity:1!important;transform:none!important}
+body.paused .scroll-choreography .seven-track span:after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){.services-section.scroll-choreography :is(.services-heading,.services-pitch,.service-item,.services-preview){opacity:1!important;transform:none!important}.scroll-choreography .seven-track span:after{transform:scaleX(1)}}

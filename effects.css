@@ -1,0 +1,59 @@
+/* Motion is additive: no layout shifts or changes to preview geometry. */
+.hero .delivery{animation:badge-breathe 4s ease-in-out infinite!important}
+.hero .primary,.services-pitch .primary{background-size:200% 100%;animation:cta-light 7s ease-in-out infinite}
+.button:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#fff4 50%,transparent 70%);translate:-130% 0;transition:translate .75s ease}
+.button:hover:before{translate:130% 0}
+.button:active{scale:.97}
+.portfolio-card[data-slot="center"] .portfolio-browser{background:linear-gradient(105deg,#22415388,#40778988,#102a3d88);background-size:250% 100%;animation:chrome-light 7s ease-in-out infinite}
+.portfolio-card[data-slot="center"]:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 14px #8df4ff18;pointer-events:none;animation:frame-light 4s ease-in-out infinite}
+.portfolio-arrow,.carousel-arrow{position:relative;overflow:hidden}
+.portfolio-arrow:active,.carousel-arrow:active{scale:.92}
+.portfolio-dot{transition:scale .3s,background .3s,box-shadow .3s}
+.portfolio-dot:hover{scale:1.4;box-shadow:0 0 12px #8bfaff}
+.service-item{position:relative}
+.service-item:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--spot-x,50%) var(--spot-y,50%),#7feaff10,transparent 70%);opacity:0;transition:opacity .35s}
+.service-item:hover:after{opacity:1}
+.service-symbol{transition:transform .4s,box-shadow .4s}
+.service-trigger:hover .service-symbol{transform:translateY(-2px) rotate(-4deg);box-shadow:0 0 20px #7cefff20}
+.is-open .service-symbol svg{animation:icon-breathe 4s ease-in-out infinite}
+.services-pitch h3 span{background:linear-gradient(100deg,#83efff 20%,#f1ffff 48%,#83efff 65%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:chrome-light 8s ease-in-out infinite}
+.services-preview{transition:border-color .4s,box-shadow .4s}
+.services-preview:hover{border-color:#b2faff;box-shadow:0 0 24px #76eaff22}
+.section-reveal{opacity:0;transform:translateY(20px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.section-reveal.revealed{opacity:1;transform:none}
+.portfolio-controls.section-reveal{transition-delay:.15s}
+.portfolio:before{transform:translateY(var(--section-drift,0px)) scale(1.03);will-change:transform}
+.services-section:before{transform:translateY(var(--section-drift,0px)) scale(1.03);will-change:transform}
+.hero .brand{transition:filter .4s}
+.hero .brand:hover{filter:drop-shadow(0 0 8px #8cedff66)}
+.dialog input,.dialog textarea{transition:border-color .25s,box-shadow .25s,background .25s}
+.dialog input:focus,.dialog textarea:focus{box-shadow:0 0 0 3px #83f2ff12;background:#102129}
+@keyframes badge-breathe{0%,100%{box-shadow:0 0 12px #7eeaff22,inset 0 0 10px #7eeaff11}50%{box-shadow:0 0 22px #7eeaff44,inset 0 0 12px #7eeaff22}}
+@keyframes cta-light{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes chrome-light{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes frame-light{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes icon-breathe{0%,100%{opacity:.8}50%{opacity:1}}
+.paused .section-reveal{opacity:1;transform:none;transition:none}
+.paused .portfolio:before,.paused .services-section:before{transform:none}
+.paused .button:before{transition:none}
+@media(prefers-reduced-motion:reduce){.section-reveal{opacity:1;transform:none;transition:none}.portfolio:before,.services-section:before{transform:none!important}.service-symbol{transform:none!important}.button:before{display:none}.hero .delivery,.hero .primary,.services-pitch .primary,.portfolio-card .portfolio-browser,.services-pitch h3 span,.is-open .service-symbol svg{animation:none!important}}
+@media(max-width:760px){.hero .motion-toggle{display:grid!important;position:absolute;right:12px;top:65px;opacity:.65;z-index:8;width:28px;height:28px}}
+body.paused :is(.hero,.portfolio,.services-section) *,body.paused :is(.hero,.portfolio,.services-section) *:before,body.paused :is(.hero,.portfolio,.services-section) *:after{animation-play-state:paused!important}
+/* Real screenshots keep their complete 16:9 composition. */
+.portfolio-card{display:block;text-decoration:none;color:inherit;width:calc((var(--preview-height) - 36px)*16/9 + 20px)}
+.portfolio-browser span{margin-left:auto;font-size:10px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%}
+.portfolio-browser b{margin-left:12px;color:#99f5ff}
+.portfolio-label a{display:flex;align-items:center;justify-content:space-between;gap:10px;color:inherit;text-decoration:none}
+.portfolio-label a span{font-size:11px;color:#8df3ff;white-space:nowrap}
+.portfolio-card:focus-visible,.portfolio-label a:focus-visible,.screen-window:focus-visible{outline:3px solid #90f4ff;outline-offset:4px}
+.project-surface.real-surface{background:#07131b!important;display:flex;align-items:center;justify-content:center}
+.real-surface img{width:100%;height:100%;object-fit:contain;display:block}
+.screen-window .real-surface{width:100%;height:100%}
+.services-preview{display:block;text-decoration:none;color:inherit}
+@media(max-width:760px){.portfolio-card{width:86%;max-width:86%}.portfolio{--preview-height:calc((100vw - 64px)*.86*.5625 + 27px)}.portfolio-browser span{font-size:8px}.portfolio-label a{flex-direction:column;gap:3px}.real-surface{position:relative;min-height:180px}}
+/* Screen corners are registered to the inside of the original chrome frames. */
+@media(min-width:761px){
+ .screen-window{width:640px;height:360px;border-radius:24px;clip-path:inset(0 round 24px)}
+ .screen-window .real-surface img{object-fit:fill}
+ .screen-layer:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:url('assets/reference-home.png') center/100% 100% no-repeat;clip-path:polygon(0% 77.26%,5.38% 82.36%,13.16% 86.93%,22.13% 89.59%,39.47% 90.44%,59.21% 90.54%,77.15% 90.33%,88.52% 86.08%,93.9% 81.3%,100% 73.11%,100% 100%,0% 100%)}
+}

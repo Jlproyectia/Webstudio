@@ -1,0 +1,23 @@
+/* Scroll-driven opening scene. Projective screen transforms remain intact. */
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){
+ body:not(.paused) .scroll-stage.motion-cinema{height:calc(var(--cinema-height,46.59vw) + 85svh)!important;--cinema:0}
+ body:not(.paused) .motion-cinema>.hero{position:sticky!important;top:0!important;--scroll:0!important}
+ .motion-screen-plane{position:absolute;inset:0;transform-origin:50% 75%;pointer-events:none;will-change:transform,opacity}
+ .motion-screen-plane .screen-window{pointer-events:auto}
+ body:not(.paused) .motion-cinema .motion-screen-plane:first-child{transform:translate3d(calc(var(--cinema)*-34%),calc(var(--cinema)*-12%),0) rotate(calc(var(--cinema)*-13deg)) scale(calc(1 + var(--cinema)*.3));opacity:var(--screens-alpha,1)}
+ body:not(.paused) .motion-cinema .motion-screen-plane:nth-child(2){transform:translate3d(calc(var(--cinema)*34%),calc(var(--cinema)*-12%),0) rotate(calc(var(--cinema)*13deg)) scale(calc(1 + var(--cinema)*.3));opacity:var(--screens-alpha,1)}
+ body:not(.paused) .motion-cinema .hero-copy{transform:translate3d(0,calc(var(--copy-motion,0)*-90px),0) scale(calc(1 - var(--copy-motion,0)*.07))!important;opacity:var(--copy-alpha,1)!important}
+ body:not(.paused) .motion-cinema .header{opacity:var(--header-alpha,1)!important;transform:translateY(calc(var(--copy-motion,0)*-25px))!important}
+ body:not(.paused) .motion-cinema .scene-bg{opacity:var(--backdrop-alpha,1)!important;animation:none;transform:none}
+ body:not(.paused) .motion-cinema .screen-layer:after{opacity:var(--backdrop-alpha,1);transform:translateY(calc(var(--cinema)*40px))}
+ body:not(.paused) .motion-cinema .carousel-controls{opacity:var(--controls-alpha,1);transform:translateY(calc(var(--cinema)*50px))}
+ .motion-cinema .hero-copy,.motion-cinema .scene-bg,.motion-cinema .screen-layer:after{will-change:transform,opacity}
+ .motion-cinema.is-leaving .hero-copy,.motion-cinema.is-leaving .hero-copy button,.motion-cinema.is-leaving .carousel-controls,.motion-cinema.is-leaving .header,.motion-cinema.is-leaving .screen-window{pointer-events:none}
+ .motion-cinema .cinema-caption{position:absolute;left:50%;top:55%;width:90%;text-align:center;translate:-50% -50%;z-index:2;pointer-events:none;opacity:var(--caption-alpha,0);transform:translateY(calc((1 - var(--cinema))*40px));color:#343b46}
+ .cinema-caption span{font-size:11px;letter-spacing:.25em;text-transform:uppercase}.cinema-caption p{font-size:clamp(30px,4vw,65px);letter-spacing:-.04em;margin:15px 0;font-weight:500}
+}
+.cinema-caption{display:none}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){body:not(.paused) .cinema-caption{display:block}}
+@media(max-width:760px){.motion-screen-plane{display:contents}}
+.paused .motion-screen-plane{display:contents}
+@media(prefers-reduced-motion:reduce){.motion-screen-plane{display:contents}}

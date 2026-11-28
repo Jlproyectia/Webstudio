@@ -1,0 +1,42 @@
+{
+  "tool": "Built-in image_gen",
+  "reference": "assets/projects/encuadre-corregido.jpg",
+  "basePrompt": "Create ONE polished landscape website color direction board, not multiple options. Use the reference screenshot as composition and brand reference: Webstudio wordmark small top left, nav top right, central Spanish heading 'Diseño que destaca. Una web que te representa.', delivery pill 'Entrega en 7 días', primary button 'Solicitar presupuesto', secondary 'Reservar llamada', two tilted browser screens at lower left and right containing the real restaurant website previews in the reference, flowing metal ribbons surrounding them and reflective floor. Preserve the composition and real website preview colors, recolor ONLY Webstudio interface, background, chrome reflections, buttons, type. Remove the stray 'Saltar al contenido' box. Clean premium professional futuristic aesthetic, tasteful restrained glow, exceptionally legible type. Image top 85 percent is the entire homepage with no cropping; bottom 15 percent is a beautifully aligned palette legend with option name and four large color swatches with EXACT hex labels. No other layouts, no montage, no computer mockup. High resolution landscape 1920x1200 or similar. Palette roles in order: page background, panels, primary accent/button, main typography (for the light variant typography is dark and buttons dark with ivory text).",
+  "palettes": [
+    [
+      "01 · Azul eléctrico",
+      "#070B18",
+      "#172448",
+      "#526DFF",
+      "#F5F7FF"
+    ],
+    [
+      "02 · Violeta orbital",
+      "#100C19",
+      "#282035",
+      "#B299FF",
+      "#F7F2FF"
+    ],
+    [
+      "03 · Champán y carbón",
+      "#151412",
+      "#302D28",
+      "#D8BC87",
+      "#F5F0E7"
+    ],
+    [
+      "04 · Esmeralda profundo",
+      "#061713",
+      "#16372D",
+      "#7AE3B1",
+      "#F0FAF4"
+    ],
+    [
+      "05 · Marfil y grafito",
+      "#F3F1EC",
+      "#DEDDD7",
+      "#343B46",
+      "#171C24"
+    ]
+  ]
+}

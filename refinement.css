@@ -1,0 +1,44 @@
+/* Fit complete sections to the viewport, with a restrained readable scale. */
+body{overflow-x:hidden;background:#03090d}
+@media(min-width:761px){
+ .scroll-stage{background:#03090d}
+ .scroll-stage>.hero{width:min(100%,1800px,177.7svh);margin-inline:auto;min-height:0!important;max-height:none;height:auto!important;aspect-ratio:1672/941}
+ .scroll-stage .scene-bg{background-size:100% 100%!important;mask-size:100% 100%!important;background-position:center!important;mask-position:center!important}
+ .screen-layer{contain:layout paint}
+ .hero h1{font-size:3.65cqw;line-height:1.1}
+ .hero .subtitle{font-size:1.38cqw;top:19.25cqw}
+ .hero .delivery{font-size:1.23cqw}
+ .hero .hero-actions .button{font-size:1.23cqw}
+ .hero .assurance{font-size:1.02cqw}
+ .hero .header nav button{font-size:1.16cqw}
+ .portfolio{aspect-ratio:auto;min-height:620px;height:92svh;max-height:1040px;padding:46px 24px 0}
+ .portfolio-header{max-width:1400px;margin:auto}
+ .portfolio-badge{font-size:clamp(13px,1vw,18px);padding:8px 20px;gap:10px}
+ .portfolio-header h2{font-size:clamp(32px,2.65vw,58px);letter-spacing:-.04em;margin:20px 0 0}
+ .portfolio-deck{top:27%;bottom:auto;height:49%;width:min(94%,1640px);left:50%;right:auto;translate:-50% 0;perspective:2200px}
+ .portfolio-card{width:43%;border-radius:19px}
+ .portfolio-controls{bottom:11%;gap:26px}
+ .portfolio-arrow{width:44px;height:44px;font-size:25px}
+ .portfolio-label{width:340px;max-width:50vw;font-size:15px;padding:9px 16px}
+ .portfolio-dots{bottom:6.5%;gap:14px}
+ .portfolio-dot{width:8px;height:8px}
+ .portfolio:after{bottom:21%}
+ .portfolio-image .mini-copy h2{font-size:clamp(27px,2.3vw,43px)}
+ .portfolio-image .mini-copy p{font-size:clamp(12px,1vw,17px)}
+ .portfolio-image .mini-nav strong{font-size:clamp(14px,1.3vw,22px)}
+ .portfolio-features span{font-size:clamp(10px,.8vw,14px)}
+ .portfolio-browser i{width:7px;height:7px}
+ .portfolio-browser{gap:8px}
+ .portfolio-image{border-radius:12px 12px 0 0}
+ .portfolio-features{border-radius:0 0 12px 12px}
+}
+/* Opacity and compositor transforms only; exiting cards never vanish mid-flight. */
+.portfolio-card{transition:transform .8s cubic-bezier(.22,.68,.16,1),opacity .65s ease;backface-visibility:hidden;filter:none!important;contain:layout paint;will-change:transform,opacity}
+.portfolio-card[data-slot="center"]{transform:translate3d(-50%,0,0) rotateY(0) rotateZ(0) scale(1);opacity:1;z-index:3}
+.portfolio-card[data-slot="left"]{transform:translate3d(-119%,8%,-160px) rotateY(18deg) rotateZ(4deg) scale(.91);opacity:.92;z-index:2}
+.portfolio-card[data-slot="right"]{transform:translate3d(19%,8%,-160px) rotateY(-18deg) rotateZ(-4deg) scale(.91);opacity:.92;z-index:2}
+.portfolio-card[data-slot="far-left"]{transform:translate3d(-185%,12%,-320px) rotateY(25deg) rotateZ(6deg) scale(.8);opacity:0;pointer-events:none;z-index:1}
+.portfolio-card[data-slot="far-right"]{transform:translate3d(85%,12%,-320px) rotateY(-25deg) rotateZ(-6deg) scale(.8);opacity:0;pointer-events:none;z-index:1}
+@media(max-width:760px){.portfolio{min-height:600px;padding-top:35px}.portfolio-header h2{font-size:28px;max-width:340px;margin:18px auto}.portfolio-deck{top:31%;bottom:25%}.portfolio-card{width:77%}.portfolio-card[data-slot="left"]{transform:translate3d(-120%,6%,-180px) rotateY(20deg) scale(.86)}.portfolio-card[data-slot="right"]{transform:translate3d(20%,6%,-180px) rotateY(-20deg) scale(.86)}.portfolio-features span{font-size:9px}.portfolio-controls{bottom:13%}.portfolio-dots{bottom:7.5%}.hero h1{font-size:33px}.hero .subtitle{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.portfolio-card{transition:none!important}}
+.paused .portfolio-card{transition:none!important}

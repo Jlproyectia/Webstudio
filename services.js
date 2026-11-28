@@ -1,0 +1,4 @@
+const serviceSection=document.querySelector('.services-section');
+serviceSection.classList.add('motion-ready');
+const serviceObserver=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){serviceSection.classList.add('in-view');serviceObserver.disconnect();}},{threshold:.08});serviceObserver.observe(serviceSection);
+document.querySelectorAll('.service-trigger').forEach(trigger=>trigger.addEventListener('click',()=>{const item=trigger.closest('.service-item');const open=trigger.getAttribute('aria-expanded')==='true';document.querySelectorAll('.service-trigger').forEach(button=>{const selected=button===trigger&&!open;button.setAttribute('aria-expanded',String(selected));button.closest('.service-item').classList.toggle('is-open',selected);document.getElementById(button.getAttribute('aria-controls')).inert=!selected;});}));

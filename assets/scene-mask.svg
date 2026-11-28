@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="941" viewBox="0 0 1672 941"><defs><filter id="soft"><feGaussianBlur stdDeviation="9"/></filter><mask id="m"><rect width="1672" height="941" fill="white"/><path filter="url(#soft)" fill="black" d="M0 0H1672V90H0Z M330 90H1340V320H1200V407H1195V486H1085V530H600V486H480V407H475V320H330Z"/></mask></defs><rect width="1672" height="941" fill="white" mask="url(#m)"/></svg>
+
+
+

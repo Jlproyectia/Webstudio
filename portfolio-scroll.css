@@ -1,0 +1,14 @@
+/* Unfold once into the normal carousel; keep its final state opaque and readable. */
+.portfolio-scroll-stage{position:relative;background:#f3f1ec}
+.portfolio-scroll-stage.fan-enabled{height:calc(var(--fan-height) + 110svh)}
+.fan-enabled>.portfolio{position:sticky;top:var(--fan-top,0px);--fan-open:0}
+.fan-enabled .portfolio-deck{perspective:2200px}
+.fan-enabled .portfolio-card[data-slot=center]{transform:translate3d(-50%,calc((1 - var(--fan-open))*12%),0) rotateX(calc((1 - var(--fan-open))*9deg)) scale(calc(.88 + var(--fan-open)*.12));opacity:1}
+.fan-enabled .portfolio-card[data-slot=left]{transform:translate3d(calc(-58% - var(--fan-open)*65%),calc(8% - var(--fan-open)*3%),calc(-260px + var(--fan-open)*60px)) rotateY(calc(var(--fan-open)*15deg)) rotateZ(calc(-6deg + var(--fan-open)*9deg)) scale(calc(.8 + var(--fan-open)*.08));opacity:1}
+.fan-enabled .portfolio-card[data-slot=right]{transform:translate3d(calc(-42% + var(--fan-open)*65%),calc(8% - var(--fan-open)*3%),calc(-260px + var(--fan-open)*60px)) rotateY(calc(var(--fan-open)*-15deg)) rotateZ(calc(6deg - var(--fan-open)*9deg)) scale(calc(.8 + var(--fan-open)*.08));opacity:1}
+.fan-enabled.fan-settled .portfolio-card[data-slot=center]{transform:translateX(-50%);will-change:auto}
+.fan-enabled.is-scrubbing .portfolio-card{transition:none}
+.fan-enabled .portfolio-header,.fan-enabled .portfolio-controls,.fan-enabled .portfolio-dots{opacity:1!important;transform:none!important;transition:none!important}
+.fan-enabled .portfolio:focus-within{--fan-open:1!important}
+@media(max-width:760px){.portfolio-scroll-stage.fan-mobile .portfolio-deck{transform:translateY(calc((1 - var(--fan-mobile,1))*28px)) scale(calc(.94 + var(--fan-mobile,1)*.06));transform-origin:center}.portfolio-scroll-stage.fan-mobile .portfolio-header{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.portfolio-scroll-stage{height:auto!important}.portfolio-scroll-stage>.portfolio{position:relative;top:auto}}

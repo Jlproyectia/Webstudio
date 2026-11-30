@@ -1,4 +1,5 @@
 const webProjects = [
+ {id:'latte-fuengirola',name:'Latte Fuengirola',category:'Cafetería',url:'https://lattefuengirola.vercel.app/'},
  {id:'plaza-luminosa',name:'La Plaza · Luminosa',category:'Bar y restaurante',url:'https://barlaplaza-luminosa.vercel.app/'},
  {id:'plaza',name:'La Plaza',category:'Bar y restaurante',url:'https://barlaplaza.vercel.app/'},
  {id:'despensa',name:'La Despensa del Aceite',category:'Restaurante',url:'https://ladespensadelaceite.vercel.app/'},

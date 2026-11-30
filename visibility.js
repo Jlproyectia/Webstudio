@@ -14,6 +14,7 @@
  const section=document.querySelector('#visibilidad');
  if(!section)return;
  const details={
+  'latte-fuengirola':{tags:['cafeteria','cafe','latte','matcha','desayuno','fuengirola'],description:'Café, matcha y desayunos junto al paseo marítimo de Fuengirola.'},
   'plaza-luminosa':{tags:['restaurante','terraza','fuengirola','comer'],description:'Una terraza luminosa y cocina mediterránea en plena plaza.'},
   'plaza':{tags:['restaurante','bar','tapas','comer'],description:'Cocina del sur en una web de tonos cálidos y carácter propio.'},
   'despensa':{tags:['restaurante','terraza','aceite','ibericos','comer'],description:'Cocina española, ibéricos y una terraza para compartir.'},

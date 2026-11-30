@@ -1,6 +1,6 @@
 // Adjacent projects follow a warm → dark → natural → blue → ivory palette.
 // Keep this gallery order independent of the homepage carousel.
-const portfolioColorOrder=['plaza-luminosa','plaza','mister-noodles','rey-mono','glamour','despensa','carihuela','patio','gomez-luna','hoyo19'];
+const portfolioColorOrder=['plaza-luminosa','latte-fuengirola','plaza','mister-noodles','rey-mono','glamour','despensa','carihuela','patio','gomez-luna','hoyo19'];
 const portfolioItems=[...webProjects].sort((a,b)=>{
  const rank=id=>{const index=portfolioColorOrder.indexOf(id);return index<0?portfolioColorOrder.length:index};
  return rank(a.id)-rank(b.id);

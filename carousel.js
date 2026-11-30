@@ -1,4 +1,4 @@
-const heroColorOrder=['plaza','mister-noodles','rey-mono','glamour','despensa','carihuela','patio','gomez-luna','plaza-luminosa','hoyo19'];
+const heroColorOrder=['plaza','mister-noodles','rey-mono','glamour','despensa','carihuela','patio','gomez-luna','plaza-luminosa','hoyo19','latte-fuengirola'];
 const heroProjects=heroColorOrder.map(id=>webProjects.find(project=>project.id===id)).filter(Boolean);
 const heroEl=document.querySelector('.hero');
 const controls=document.createElement('div');controls.className='carousel-controls';controls.innerHTML='<button class="carousel-arrow" aria-label="Mostrar proyectos anteriores">←</button><button class="carousel-arrow" aria-label="Mostrar siguientes proyectos">→</button><span class="carousel-status" aria-live="polite"></span>';heroEl.append(controls);

@@ -1,9 +1,8 @@
 const $=s=>document.querySelector(s);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=reduced.matches;
-const toggle=$('.motion-toggle');
-function setMotion(){document.body.classList.toggle('paused',paused);toggle.setAttribute('aria-label',paused?'Activar animaciones':'Pausar animaciones');toggle.title=toggle.getAttribute('aria-label');toggle.innerHTML=paused?'▷':'Ⅱ';}
-setMotion();toggle.addEventListener('click',()=>{paused=!paused;setMotion()});
+function setMotion(){document.body.classList.toggle('paused',paused)}
+setMotion();
 reduced.addEventListener('change',()=>{paused=reduced.matches;setMotion()});
 let targetX=0,targetY=0,currentX=0,currentY=0;
 $('.hero').addEventListener('pointermove',e=>{if(e.pointerType==='touch'||paused)return;targetX=e.clientX/innerWidth*2-1;targetY=e.clientY/innerHeight*2-1;});

@@ -30,3 +30,21 @@
  .services-pitch>p:not(.mobile-services-copy){display:none}.mobile-services-copy{display:block}.mobile-services-art{display:flex;align-items:center;justify-content:center;perspective:900px;height:180px;margin:12px -10px 16px;isolation:isolate}.mobile-services-art img{width:57%;aspect-ratio:16/10;object-fit:contain;background:linear-gradient(120deg,#ddd,#969da3);padding:8px 4px 4px;border:1px solid #fff;border-radius:9px;box-shadow:0 12px 18px #171c2426}.mobile-services-art img:first-child{transform:rotateY(16deg) rotateZ(7deg);margin-right:-30px}.mobile-services-art img:last-child{transform:rotateY(-16deg) rotateZ(-7deg);margin-top:25px;z-index:1}
 }
 @media(max-width:760px){.hero .scene-bg:after{display:none}}
+/* Compact, readable booking controls on phones, including native date inputs. */
+@media(max-width:760px){
+ .visibility-inquiry{width:100%;align-self:stretch}
+ .visibility-inquiry .inquiry-demo{padding:18px 16px 14px;border-radius:20px}
+ .visibility-inquiry .inquiry-demo h4{font-size:25px;line-height:1.16;margin-bottom:6px}
+ .visibility-inquiry .demo-booking-context{font-size:13px;margin:0 0 14px;line-height:1.4}
+ .visibility-inquiry .demo-booking-form{gap:10px}
+ .visibility-inquiry .demo-booking-form label{font-size:13px;line-height:1.3;gap:5px}
+ .visibility-inquiry .demo-booking-form input,
+ .visibility-inquiry .demo-booking-form select{box-sizing:border-box;height:44px;min-height:44px;padding:10px 12px;font-family:inherit;font-size:16px;line-height:22px;text-align:left;border-radius:9px}
+ .visibility-inquiry input[type=date]{appearance:none;-webkit-appearance:none;display:block}
+ .visibility-inquiry input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:22px}
+ .visibility-inquiry input[type=date]::-webkit-datetime-edit{padding:0;font-size:16px}
+ .visibility-inquiry .inquiry-button{min-height:44px;margin-top:2px;padding:11px 12px;font-size:14px;border-radius:9px}
+ .visibility-inquiry .inquiry-demo small{font-size:11px;line-height:1.4;margin-top:10px}
+ .visibility-inquiry .demo-booking-options>button{font-size:14px}
+ .visibility-inquiry .demo-booking-status{font-size:13px}
+}
